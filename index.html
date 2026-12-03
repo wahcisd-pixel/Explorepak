@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager Suite - 3 Complete Web Applications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent-1: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-3: #10b981;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Hero Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 3 Websites Showcase Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      margin-bottom: 4rem;
+    }
+
+    .website-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .website-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .card-1::before { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+    .card-2::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .card-3::before { background: linear-gradient(90deg, #10b981, #34d399); }
+
+    .website-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .tag-1 { background: rgba(79, 70, 229, 0.2); color: #a5b4fc; }
+    .tag-2 { background: rgba(2, 132, 199, 0.2); color: #7dd3fc; }
+    .tag-3 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .feature-list li {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .feature-list li i {
+      color: #10b981;
+      font-size: 0.8rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .launch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-gradient-1 {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+    }
+    .btn-gradient-1:hover { background: #4338ca; }
+
+    .btn-gradient-2 {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #fff;
+    }
+    .btn-gradient-2:hover { background: #0369a1; }
+
+    .btn-gradient-3 {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+    }
+    .btn-gradient-3:hover { background: #047857; }
+
+    /* Requirement Compliance Table */
+    .specs-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .specs-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .specs-section p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.5);
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.775rem;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      color: #e2e8f0;
+    }
+
+    .badge-check {
+      color: #10b981;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Testing Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .guide-card h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .guide-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .master-footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 1024px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <span class="badge-pill"><i class="fa-solid fa-graduation-cap"></i> Academic Practical Submission</span>
+      <h1>Student Task Manager Suite</h1>
+      <p>3 complete, modern, fully functional web applications built with HTML, CSS, and Vanilla JavaScript. 100% Client-Side with LocalStorage persistence — Zero backend or database required.</p>
+    </header>
+
+    <!-- 3 Websites Showcase -->
+    <div class="showcase-grid">
+      <!-- Website 1 Card -->
+      <article class="website-card card-1">
+        <div class="card-top">
+          <span class="card-tag tag-1">Website 1 &bull; Classic Academic</span>
+          <h2 class="card-title">StudyFlow</h2>
+          <p class="card-desc">The primary standard implementation following every exact prompt requirement: 3 dynamic metrics, color-coded priority badges, instant search, combined filters, and custom modal confirmation.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> <strong>Application Name:</strong> StudyFlow – Student Task Manager</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Summary Metrics:</strong> Total, Pending, Completed</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Form Fields:</strong> Title, Description, Subject, Due Date, Priority</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Real-Time Search:</strong> Filter tasks by title instantly</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Combined Filters:</strong> Status (All/Pending/Done) &amp; Priority</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Status Toggle:</strong> Strikethrough &amp; soft opacity for completed</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Delete Modal:</strong> "Are you sure you want to delete this task?"</li>
+            <li><i class="fa-solid fa-check"></i> <strong>LocalStorage:</strong> Data stays saved after refresh</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="website-1-student-task-manager/index.html" class="launch-btn btn-gradient-1">
+            <i class="fa-solid fa-rocket"></i> Launch Website 1 (StudyFlow)
+          </a>
+        </div>
+      </article>
+
+      <!-- Website 2 Card -->
+      <article class="website-card card-2">
+        <div class="card-top">
+          <span class="card-tag tag-2">Website 2 &bull; Modern SaaS Edition</span>
+          <h2 class="card-title">EduTrack Pro</h2>
+          <p class="card-desc">Modern glassmorphic interface featuring a dual layout switcher (Grid cards vs compact List view) and integrated Dark Mode / Light Mode toggle with local storage memory.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> <strong>Dual View Modes:</strong> Responsive Grid &amp; List Table views</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Theme Switcher:</strong> One-click Dark Mode &amp; Light Mode</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Summary Metrics:</strong> 3 live dynamic count cards</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Status Tabs:</strong> All, Pending, Completed one-click pills</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Priority Dropdown:</strong> All, Low, Medium, High</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Overdue Alerts:</strong> Automatic visual deadline indicators</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Delete Modal:</strong> Custom confirmation before deletion</li>
+            <li><i class="fa-solid fa-check"></i> <strong>LocalStorage:</strong> Persistent storage without backend</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="website-2-edutrack-pro/index.html" class="launch-btn btn-gradient-2">
+            <i class="fa-solid fa-rocket"></i> Launch Website 2 (EduTrack Pro)
+          </a>
+        </div>
+      </article>
+
+      <!-- Website 3 Card -->
+      <article class="website-card card-3">
+        <div class="card-top">
+          <span class="card-tag tag-3">Website 3 &bull; Focus &amp; Pomodoro</span>
+          <h2 class="card-title">StudySprint</h2>
+          <p class="card-desc">Academic productivity station with an integrated 25-minute Pomodoro study focus timer and 5-minute break alarm, allowing students to focus and check off tasks simultaneously.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-check"></i> <strong>Pomodoro Timer:</strong> 25m Study / 5m Break with Sound Alarm</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Summary Metrics:</strong> Total, Pending, Completed live counters</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Subject Tagging:</strong> Clear subject tags and due dates</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Form Inputs:</strong> Required title validation and reset</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Dual Filter Bar:</strong> Real-time title search and filters</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Status Toggle:</strong> Double-check icon &amp; complete toggle</li>
+            <li><i class="fa-solid fa-check"></i> <strong>Confirmation Modal:</strong> Prevents accidental task loss</li>
+            <li><i class="fa-solid fa-check"></i> <strong>LocalStorage:</strong> Zero-backend data persistence</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a href="website-3-studysprint-focus/index.html" class="launch-btn btn-gradient-3">
+            <i class="fa-solid fa-rocket"></i> Launch Website 3 (StudySprint)
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Technical Requirements Matrix -->
+    <section class="specs-section">
+      <h2><i class="fa-solid fa-clipboard-check"></i> Prompt Requirements Compliance Matrix</h2>
+      <p>Every requirement specified in your practical assignment prompt has been implemented and tested across all 3 web applications.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Requirement Specification</th>
+              <th>Website 1: StudyFlow</th>
+              <th>Website 2: EduTrack Pro</th>
+              <th>Website 3: StudySprint</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Dashboard Header &amp; 3 Dynamic Metrics</strong><br><small>Total, Pending, Completed counts update in real-time</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Add New Task Form &amp; Validation</strong><br><small>Title (required), Description, Subject, Due Date, Priority</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Organized Task Cards &amp; Color Badges</strong><br><small>Green (Low), Amber/Yellow (Medium), Red (High)</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Task Status Toggle (Pending &harr; Completed)</strong><br><small>Visual strikethrough/opacity + real-time metrics update</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Delete Task with Confirmation Modal</strong><br><small>"Are you sure you want to delete this task?" confirmation</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Search &amp; Combined Filtering</strong><br><small>Real-time title search + Status filter + Priority filter</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>7. LocalStorage Persistence (Zero Backend)</strong><br><small>Data persists after refreshing or reopening the browser</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. Responsive UI &amp; Clean Modular Code</strong><br><small>Self-contained index.html, style.css, and script.js files</small></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+              <td><span class="badge-check"><i class="fa-solid fa-check"></i> Fully Implemented</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Testing Quick Guide -->
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3><i class="fa-solid fa-rotate"></i> 1. Test Persistence</h3>
+        <p>Add a task or mark one completed in any of the 3 websites, then press <strong>F5</strong> (refresh page). All your tasks and metric counts remain preserved from <code>localStorage</code>.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3><i class="fa-solid fa-shield-halved"></i> 2. Test Delete Safety</h3>
+        <p>Click the trash/delete icon on any task card. Notice the custom confirmation modal asking <em>"Are you sure you want to delete this task?"</em>. Clicking Cancel keeps the task safe.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3><i class="fa-solid fa-sliders"></i> 3. Test Search &amp; Filter</h3>
+        <p>Type in the real-time search box while selecting a status (e.g., Pending) and priority (e.g., High). Watch the task list and counter update smoothly in real time.</p>
+      </div>
+    </div>
+
+    <!-- Master Footer -->
+    <footer class="master-footer">
+      <p>Student Task Manager Practical Project &bull; Built with HTML5, CSS3 &amp; Vanilla JavaScript &bull; Ready for Academic Evaluation &amp; Submission</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager - Academic Productivity Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+      <a href="../index.html" class="hub-link"><i class="fa-solid fa-arrow-left"></i> All 3 Websites Hub</a>
+      <span class="version-tag"><i class="fa-solid fa-graduation-cap"></i> Website 1: Classic Academic Edition</span>
+    </nav>
+
+    <!-- 1. Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="header-text">
+        <div class="title-with-badge">
+          <div class="app-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+          <div>
+            <h1>StudyFlow <span class="edition-sub">– Student Task Manager</span></h1>
+            <p class="subtitle">Welcome back, student! Organize your subjects, conquer deadlines, and stay ahead in your studies.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Summary Metric Cards -->
+      <div class="metric-cards-grid">
+        <div class="metric-card card-total">
+          <div class="metric-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="metric-content">
+            <span class="metric-number" id="metricTotal">0</span>
+            <span class="metric-title">Total Tasks</span>
+          </div>
+        </div>
+
+        <div class="metric-card card-pending">
+          <div class="metric-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="metric-content">
+            <span class="metric-number" id="metricPending">0</span>
+            <span class="metric-title">Pending Tasks</span>
+          </div>
+        </div>
+
+        <div class="metric-card card-completed">
+          <div class="metric-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="metric-content">
+            <span class="metric-number" id="metricCompleted">0</span>
+            <span class="metric-title">Completed Tasks</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- 2. Add New Task Form -->
+      <section class="form-section">
+        <div class="section-title">
+          <i class="fa-solid fa-plus-circle"></i>
+          <h2>Add New Task</h2>
+        </div>
+
+        <form id="addTaskForm" class="task-form" novalidate>
+          <div class="form-group">
+            <label for="taskTitle">Task Title <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="taskTitle" 
+              placeholder="e.g., Complete Calculus Assignment 3" 
+              required
+            >
+            <span class="error-msg" id="titleError">Please enter a task title.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDescription">Task Description</label>
+            <textarea 
+              id="taskDescription" 
+              rows="3" 
+              placeholder="Add key notes, textbook chapters, or specific submission instructions..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taskSubject">Subject Name</label>
+              <input 
+                type="text" 
+                id="taskSubject" 
+                list="subjectsList" 
+                placeholder="e.g., Mathematics, Computer Science"
+              >
+              <datalist id="subjectsList">
+                <option value="Computer Science"></option>
+                <option value="Mathematics"></option>
+                <option value="Physics"></option>
+                <option value="Chemistry"></option>
+                <option value="English Literature"></option>
+                <option value="Biology"></option>
+                <option value="Data Structures"></option>
+                <option value="Web Development"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="taskDueDate">Due Date</label>
+              <input type="date" id="taskDueDate">
+            </div>
+
+            <div class="form-group">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="Low">🟢 Low</option>
+                <option value="Medium" selected>🟡 Medium</option>
+                <option value="High">🔴 High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary" id="submitTaskBtn">
+              <i class="fa-solid fa-plus"></i> Add Task
+            </button>
+            <button type="button" class="btn btn-secondary" id="resetFormBtn">
+              <i class="fa-solid fa-rotate-left"></i> Clear Form
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 6. Search and Filtering Section -->
+      <section class="controls-section">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search tasks by title..." 
+            autocomplete="off"
+          >
+          <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-item">
+            <label for="statusFilter"><i class="fa-solid fa-filter"></i> Status:</label>
+            <select id="statusFilter">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Completed">Completed Only</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="priorityFilter"><i class="fa-solid fa-flag"></i> Priority:</label>
+            <select id="priorityFilter">
+              <option value="All">All Priorities</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="sortBySelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort:</label>
+            <select id="sortBySelect">
+              <option value="created-desc">Newest First</option>
+              <option value="created-asc">Oldest First</option>
+              <option value="due-date">Due Date (Earliest)</option>
+              <option value="priority">Priority (High to Low)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Indicator Bar -->
+      <div class="results-bar">
+        <span id="resultsCount">Showing all tasks</span>
+        <button id="demoDataBtn" class="btn-text" title="Load sample student tasks">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample Tasks
+        </button>
+      </div>
+
+      <!-- 3. Task List & Visual Indicators -->
+      <section class="task-list-section">
+        <div id="taskList" class="task-grid">
+          <!-- Dynamic task cards rendered via script.js -->
+        </div>
+
+        <!-- Friendly Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <div class="empty-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3 id="emptyTitle">No tasks found</h3>
+          <p id="emptyMessage">Add your first academic task above!</p>
+          <button id="emptyStateAddBtn" class="btn btn-outline">
+            <i class="fa-solid fa-plus"></i> Create A Task Now
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p><strong>Student Task Manager</strong> &bull; Developed with HTML5, CSS3 &amp; Vanilla JavaScript &bull; LocalStorage Enabled (Zero Backend Required)</p>
+    </footer>
+  </div>
+
+  <!-- 5. Delete Task Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-warning-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 id="modalTitle">Confirm Delete</h3>
+          <p class="modal-subtitle">Permanent action</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Are you sure you want to delete this task?</p>
+        <p class="task-to-delete-name" id="taskToDeleteTitle">"Task Title Here"</p>
+        <p class="modal-note">This action cannot be undone and will be permanently removed from your storage.</p>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" class="btn btn-secondary">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+        <button id="confirmDeleteBtn" class="btn btn-danger">
+          <i class="fa-solid fa-trash-can"></i> Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-notification"></div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySprint - Student Task Manager & Focus Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout-container">
+    <!-- Top Navigation -->
+    <nav class="nav-strip">
+      <a href="../index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All 3 Websites Hub</a>
+      <span class="edition-label"><i class="fa-solid fa-stopwatch-20"></i> Website 3: StudySprint &amp; Focus Timer Edition</span>
+    </nav>
+
+    <!-- 1. Dashboard Header -->
+    <header class="app-hero">
+      <div class="hero-left">
+        <div class="hero-badge"><i class="fa-solid fa-fire"></i> Academic Sprint Station</div>
+        <h1>StudySprint <span style="font-size: 1.5rem; font-weight: 600; color: #6366f1;">– Student Task Manager</span></h1>
+        <p class="hero-sub">Supercharge your study sessions, track subject tasks, and beat academic procrastination with an integrated Pomodoro timer.</p>
+      </div>
+
+      <!-- 3 Summary Metric Cards (Core Requirement 1) -->
+      <div class="metrics-row">
+        <div class="stat-pill stat-total">
+          <div class="stat-icon"><i class="fa-solid fa-bars-staggered"></i></div>
+          <div class="stat-details">
+            <span class="stat-num" id="sprintTotal">0</span>
+            <span class="stat-name">Total Tasks</span>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-pending">
+          <div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          <div class="stat-details">
+            <span class="stat-num" id="sprintPending">0</span>
+            <span class="stat-name">Pending</span>
+          </div>
+        </div>
+
+        <div class="stat-pill stat-completed">
+          <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-details">
+            <span class="stat-num" id="sprintCompleted">0</span>
+            <span class="stat-name">Completed</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Study Pomodoro Banner (Unique Feature) -->
+    <section class="pomodoro-bar">
+      <div class="pomodoro-info">
+        <span class="pomo-label"><i class="fa-solid fa-brain"></i> Study Focus Timer</span>
+        <span class="pomo-status" id="timerMode">25 Min Study Session</span>
+      </div>
+      <div class="pomodoro-controls">
+        <span class="timer-digits" id="timerDisplay">25:00</span>
+        <button id="startTimerBtn" class="pomo-btn play" title="Start Timer"><i class="fa-solid fa-play"></i></button>
+        <button id="resetTimerBtn" class="pomo-btn reset" title="Reset Timer"><i class="fa-solid fa-arrow-rotate-left"></i></button>
+        <button id="toggleModeBtn" class="pomo-btn switch" title="Switch Study/Break"><i class="fa-solid fa-mug-hot"></i> Break</button>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="workspace-grid">
+      <!-- 2. Add New Task Form (Core Requirement 2) -->
+      <section class="form-container-card">
+        <div class="form-title">
+          <i class="fa-solid fa-circle-plus"></i>
+          <h3>Add New Academic Task</h3>
+        </div>
+
+        <form id="sprintTaskForm" class="sprint-form" novalidate>
+          <div class="form-field">
+            <label for="taskTitle">Task Title <span class="required">*</span></label>
+            <input 
+              type="text" 
+              id="taskTitle" 
+              placeholder="e.g., Prepare Chemistry Lab Report" 
+              required
+            >
+            <small class="error-text" id="titleError">Task title is required.</small>
+          </div>
+
+          <div class="form-field">
+            <label for="taskDesc">Task Description</label>
+            <textarea 
+              id="taskDesc" 
+              rows="3" 
+              placeholder="Describe key objectives, references, or formulas..."
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="taskSubject">Subject Name</label>
+            <input 
+              type="text" 
+              id="taskSubject" 
+              placeholder="e.g., Organic Chemistry, Calculus"
+            >
+          </div>
+
+          <div class="field-split">
+            <div class="form-field">
+              <label for="taskDueDate">Due Date</label>
+              <input type="date" id="taskDueDate">
+            </div>
+
+            <div class="form-field">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="Low">🟢 Low</option>
+                <option value="Medium" selected>🟡 Medium</option>
+                <option value="High">🔴 High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-sprint-submit" id="addBtn">
+              <i class="fa-solid fa-check"></i> Add Task
+            </button>
+            <button type="button" class="btn-sprint-reset" id="resetBtn">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 6. Search, Filtering, and Task List Section -->
+      <section class="tasks-container-card">
+        <!-- Controls Bar -->
+        <div class="filter-bar">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input 
+              type="text" 
+              id="searchBox" 
+              placeholder="Search tasks by title..." 
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="filter-controls-group">
+            <div class="filter-select-wrapper">
+              <label for="statusSelect"><i class="fa-solid fa-filter"></i></label>
+              <select id="statusSelect">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending Only</option>
+                <option value="Completed">Completed Only</option>
+              </select>
+            </div>
+
+            <div class="filter-select-wrapper">
+              <label for="prioritySelect"><i class="fa-solid fa-flag"></i></label>
+              <select id="prioritySelect">
+                <option value="All">All Priorities</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks-header-info">
+          <span id="counterStatus">Tasks Overview</span>
+          <button id="reloadSampleBtn" class="sample-link">
+            <i class="fa-solid fa-sparkles"></i> Load Sample Tasks
+          </button>
+        </div>
+
+        <!-- 3. Task List & Visual Indicators (Core Requirement 3) -->
+        <div id="tasksList" class="tasks-grid">
+          <!-- Dynamic Cards -->
+        </div>
+
+        <!-- Friendly Empty State -->
+        <div id="emptyContainer" class="empty-state-banner" style="display: none;">
+          <div class="empty-icon-circle"><i class="fa-solid fa-book-open"></i></div>
+          <h4 id="emptyHeader">No tasks found</h4>
+          <p id="emptyParagraph">Add your first academic task above!</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-notice">
+      <p>StudySprint &bull; Student Task Manager &bull; 100% Client-Side LocalStorage &bull; No Backend Required</p>
+    </footer>
+  </div>
+
+  <!-- 5. Delete Confirmation Modal (Core Requirement 5) -->
+  <div id="deleteConfirmationModal" class="sprint-modal-overlay">
+    <div class="sprint-modal-box">
+      <div class="modal-alert-header">
+        <div class="alert-symbol"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+          <h3>Confirm Delete</h3>
+          <p class="alert-sub">Action cannot be reversed</p>
+        </div>
+      </div>
+      <div class="modal-alert-body">
+        <p class="lead-prompt">Are you sure you want to delete this task?</p>
+        <div class="delete-title-highlight" id="deleteTargetTitle">"Task Title"</div>
+        <p class="delete-warning-text">This task will be permanently removed from your browser storage.</p>
+      </div>
+      <div class="modal-alert-footer">
+        <button id="cancelDelBtn" class="btn-modal-cancel">Cancel</button>
+        <button id="confirmDelBtn" class="btn-modal-delete">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
